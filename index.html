@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EG-FR-2026-002 — Pricing Rules UI</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;font-size:14px;color:#1a1a2e;background:#f9f9fb;padding:40px 20px;line-height:1.6;}
+.page{max-width:960px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 2px 24px rgba(0,0,0,0.07);overflow:hidden;}
+
+/* HEADER */
+.doc-header{background:#1a1a2e;color:#fff;padding:36px 48px 32px;}
+.doc-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#9B84F5;margin-bottom:10px;}
+.doc-title{font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px;}
+.doc-sub{font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:24px;}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;background:rgba(255,255,255,0.06);border-radius:8px;padding:16px 20px;}
+.meta-item label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;}
+.meta-item span{font-size:12.5px;color:#fff;font-weight:500;}
+
+/* TOC */
+.toc{padding:28px 48px;border-bottom:2px solid #e8e8f0;background:#fafafa;}
+.toc h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#9B84F5;margin-bottom:12px;}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px;}
+.toc a{font-size:13px;color:#444;text-decoration:none;display:flex;align-items:center;gap:8px;padding:3px 0;}
+.toc a:hover{color:#6246EA;}
+.toc-num{font-size:11px;font-weight:700;color:#9B84F5;min-width:20px;}
+
+/* BODY */
+.body{padding:0 48px 60px;}
+.section{margin-top:48px;}
+.section-head{border-bottom:2px solid #e8e8f0;padding-bottom:12px;margin-bottom:24px;}
+.section-head h2{font-size:22px;font-weight:800;color:#1a1a2e;letter-spacing:-0.02em;}
+.section-head p{font-size:13.5px;color:#555;margin-top:6px;max-width:720px;}
+.section-num{font-size:11px;font-weight:700;color:#9B84F5;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+
+/* SUBSECTIONS */
+.sub{margin-bottom:32px;}
+.sub h3{font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:10px;}
+.sub h4{font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:8px;margin-top:14px;}
+.sub p{font-size:13.5px;color:#444;line-height:1.65;margin-bottom:10px;}
+.sub ul,.sub ol{font-size:13.5px;color:#444;line-height:1.65;padding-left:20px;margin-bottom:10px;}
+.sub li{margin-bottom:4px;}
+
+/* PRINCIPLE TABLE */
+.principle-table{width:100%;border-collapse:collapse;margin-bottom:20px;}
+.principle-table th{background:#1a1a2e;color:#9B84F5;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:9px 14px;text-align:left;}
+.principle-table td{padding:10px 14px;border-bottom:1px solid #f0f0f5;font-size:13px;color:#1a1a2e;vertical-align:top;}
+.principle-table tr:last-child td{border-bottom:none;}
+.principle-table td:first-child{font-weight:700;color:#6246EA;white-space:nowrap;}
+.principle-table tr:nth-child(even) td{background:#fafafa;}
+
+/* RULE CARD SPECS */
+.card-spec{border:1.5px solid #e0e0ee;border-radius:10px;overflow:hidden;margin-bottom:24px;}
+.card-spec-head{background:#1a1a2e;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;}
+.card-spec-head .card-id{font-size:11px;font-weight:700;color:#9B84F5;text-transform:uppercase;letter-spacing:0.08em;}
+.card-spec-head .card-name{font-size:15px;font-weight:700;color:#fff;}
+.card-spec-body{padding:16px 20px;}
+.field-row{display:grid;grid-template-columns:160px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5fa;font-size:13px;}
+.field-row:last-child{border-bottom:none;}
+.field-label{font-weight:600;color:#6246EA;font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;padding-top:1px;}
+.field-value{color:#333;line-height:1.55;}
+.field-value code{background:#f0eeff;color:#6246EA;padding:1px 6px;border-radius:4px;font-size:12px;font-family:monospace;}
+
+/* SCENARIO CARDS */
+.scenario{border:1.5px solid #e0e0ee;border-radius:10px;overflow:hidden;margin-bottom:24px;}
+.scenario-head{background:#f5f5fa;padding:12px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e0e0ee;}
+.scenario-badge{background:#1a1a2e;color:#9B84F5;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:0.07em;flex-shrink:0;}
+.scenario-head h3{font-size:14px;font-weight:700;color:#1a1a2e;}
+.scenario-body{padding:16px 20px;}
+.scenario-result{margin-top:10px;background:#DCFCE7;border-left:3px solid #16A34A;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#15803D;font-weight:500;}
+.scenario-result.fail{background:#FEF2F2;border-color:#DC2626;color:#991B1B;}
+.scenario-result.partial{background:#FFF8E7;border-color:#D97706;color:#92400E;}
+
+/* VALIDATION TABLE */
+.val-table{width:100%;border-collapse:collapse;margin-bottom:20px;}
+.val-table th{background:#EDE9FF;color:#6246EA;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:9px 14px;text-align:left;}
+.val-table td{padding:9px 14px;border-bottom:1px solid #f0f0f5;font-size:13px;color:#1a1a2e;vertical-align:top;}
+.val-table tr:last-child td{border-bottom:none;}
+.val-table td:first-child{font-weight:600;}
+.block{display:inline-block;background:#FEF2F2;color:#DC2626;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;}
+.warn{display:inline-block;background:#FFF8E7;color:#D97706;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;}
+.ok{display:inline-block;background:#DCFCE7;color:#16A34A;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;}
+
+/* OPEN DECISIONS */
+.od-card{border:1.5px solid #FDE68A;border-radius:10px;overflow:hidden;margin-bottom:16px;}
+.od-head{background:#FFF8E7;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.od-id{font-size:12px;font-weight:800;color:#D97706;}
+.od-owner{font-size:11px;color:#92400E;background:#FEF3C7;border-radius:99px;padding:2px 10px;font-weight:600;}
+.od-body{padding:12px 16px;font-size:13px;color:#444;line-height:1.6;}
+.od-body h4{font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:6px;}
+
+/* BACKEND TASKS */
+.task-group{margin-bottom:24px;}
+.task-group h4{font-size:13px;font-weight:700;color:#1a1a2e;background:#f0eeff;padding:8px 14px;border-radius:6px;margin-bottom:10px;}
+.task-row{display:grid;grid-template-columns:24px 1fr 100px;gap:10px;align-items:start;padding:7px 0;border-bottom:1px solid #f5f5fa;font-size:13px;}
+.task-row:last-child{border-bottom:none;}
+.task-num{color:#9B84F5;font-weight:700;font-size:11px;}
+.task-priority{font-size:10.5px;font-weight:700;text-align:right;padding-top:2px;}
+.p1{color:#DC2626;}
+.p2{color:#D97706;}
+.p3{color:#16A34A;}
+
+/* CONDITION TABLE */
+.cond-table{width:100%;border-collapse:collapse;margin-bottom:16px;}
+.cond-table th{background:#EDE9FF;color:#6246EA;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:9px 14px;text-align:left;}
+.cond-table td{padding:9px 14px;border-bottom:1px solid #f0f0f5;font-size:13px;color:#1a1a2e;vertical-align:top;}
+.cond-table tr:last-child td{border-bottom:none;}
+
+/* QB TABLE */
+.qb-table{width:100%;border-collapse:collapse;margin-bottom:16px;}
+.qb-table th{background:#FFF8E7;color:#D97706;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:9px 14px;text-align:left;}
+.qb-table td{padding:9px 14px;border-bottom:1px solid #f0f0f5;font-size:13px;color:#1a1a2e;vertical-align:top;}
+.qb-table tr:last-child td{border-bottom:none;}
+
+/* NOTICE */
+.notice{background:#FFF8E7;border-left:4px solid #F59E0B;padding:12px 18px;border-radius:0 6px 6px 0;font-size:13px;color:#78350F;line-height:1.55;margin-bottom:20px;}
+.info{background:#EDE9FF;border-left:4px solid #6246EA;padding:12px 18px;border-radius:0 6px 6px 0;font-size:13px;color:#4338CA;line-height:1.55;margin-bottom:20px;}
+
+/* DIVIDER */
+hr{border:none;border-top:1.5px solid #e8e8f0;margin:36px 0;}
+
+/* FOOTER */
+.doc-footer{background:#f5f5fa;padding:14px 48px;font-size:11.5px;color:#aaa;display:flex;justify-content:space-between;border-top:1px solid #e8e8f0;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="doc-tag">Feature Requirements — EG-FR-2026-002</div>
+  <div class="doc-title">Pricing Rules UI</div>
+  <div class="doc-sub">Complete specification for the ExpoGenie Pricing Setup interface — rule creation, stacking behavior, installment payments, and backend implementation requirements</div>
+  <div class="meta-grid">
+    <div class="meta-item"><label>Doc ID</label><span>EG-FR-2026-002</span></div>
+    <div class="meta-item"><label>Status</label><span>Draft — Pending Review</span></div>
+    <div class="meta-item"><label>Author</label><span>Derek Manuel</span></div>
+    <div class="meta-item"><label>Date</label><span>April 25, 2026</span></div>
+    <div class="meta-item"><label>Version</label><span>1.0</span></div>
+    <div class="meta-item"><label>Audience</label><span>E2E Dev · QA</span></div>
+    <div class="meta-item"><label>Related</label><span>EG-FR-2026-001</span></div>
+    <div class="meta-item"><label>Prototype</label><span>expogenie-pricing-v2.html</span></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Contents</h3>
+  <div class="toc-grid">
+    <a href="#s1"><span class="toc-num">1</span> Purpose &amp; Scope</a>
+    <a href="#s8"><span class="toc-num">8</span> Advanced Rules Builder</a>
+    <a href="#s2"><span class="toc-num">2</span> Guiding Principles</a>
+    <a href="#s9"><span class="toc-num">9</span> Pricing Behavior (Stacking)</a>
+    <a href="#s3"><span class="toc-num">3</span> Architecture Overview</a>
+    <a href="#s10"><span class="toc-num">10</span> Installment Payments</a>
+    <a href="#s4"><span class="toc-num">4</span> Level-Based Discounts</a>
+    <a href="#s11"><span class="toc-num">11</span> Validation &amp; Conflict Rules</a>
+    <a href="#s5"><span class="toc-num">5</span> Multi-Booth Pricing</a>
+    <a href="#s12"><span class="toc-num">12</span> Scenario Testing</a>
+    <a href="#s6"><span class="toc-num">6</span> Payment Method Rules</a>
+    <a href="#s13"><span class="toc-num">13</span> Backend Implementation Tasks</a>
+    <a href="#s7"><span class="toc-num">7</span> Discount Codes</a>
+    <a href="#s14"><span class="toc-num">14</span> QuickBooks Mapping</a>
+    <a href="#s15"><span class="toc-num">15</span> Edge Cases</a>
+    <a href="#s16"><span class="toc-num">16</span> Open Decisions</a>
+  </div>
+</div>
+
+<div class="body">
+
+<!-- SECTION 1 -->
+<div class="section" id="s1">
+  <div class="section-num">Section 1</div>
+  <div class="section-head">
+    <h2>Purpose &amp; Scope</h2>
+    <p>This document defines the complete product requirements for the ExpoGenie Pricing Rules UI — a self-serve interface allowing event organizers to configure pricing discounts, fees, installment payment plans, and complex conditional rules without developer involvement.</p>
+  </div>
+  <div class="sub">
+    <h3>Background</h3>
+    <p>ExpoGenie is a SaaS event and expo management platform used by event planners to manage exhibitors and sponsors. Pricing configuration has historically required manual setup by the ExpoGenie team. This feature gives event organizers direct control over pricing logic through a guided, goal-first interface with an advanced escape hatch for complex scenarios.</p>
+    <p>This document should be read in conjunction with <strong>EG-FR-2026-001 (Discount &amp; Fee Architecture)</strong> and its installment payments addendum, which define the invoice display rules, calculation order, and QuickBooks mapping that this UI writes to.</p>
+  </div>
+  <div class="sub">
+    <h3>Scope</h3>
+    <ul>
+      <li>Pricing Rules UI — all five quick rule cards and the Advanced Rules builder</li>
+      <li>Pricing Behavior settings (stacking, priority order, discount cap)</li>
+      <li>Installment Payments configuration</li>
+      <li>Conflict detection and validation rules across all features</li>
+      <li>Backend calculation engine requirements</li>
+      <li>QuickBooks sync updates related to new rule types</li>
+    </ul>
+  </div>
+  <div class="sub">
+    <h3>Out of Scope for v1</h3>
+    <ul>
+      <li>Date/time-triggered rules (early bird pricing)</li>
+      <li>Mass pricing from a table/grid view</li>
+      <li>Multi-code stacking (one promo code per order maximum)</li>
+      <li>Block Purchase / Restrict Purchase rule action (defined architecturally but not shipping in v1 UI)</li>
+      <li>Novi sync</li>
+      <li>Manual invoice adjustments in QuickBooks</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section" id="s2">
+  <div class="section-num">Section 2</div>
+  <div class="section-head">
+    <h2>Guiding Principles</h2>
+  </div>
+  <table class="principle-table">
+    <thead><tr><th>ID</th><th>Principle</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr><td>P1</td><td>Quick rules handle 80% of use cases. Advanced Rules handles everything else.</td><td>Event planners are not technical. The goal-first cards should cover the most common pricing scenarios without requiring advanced configuration.</td></tr>
+      <tr><td>P2</td><td>Full product prices are always preserved. Discounts and fees are never folded into the product price.</td><td>Required for accurate QuickBooks product-level revenue reporting per EG-FR-2026-001.</td></tr>
+      <tr><td>P3</td><td>Conflicts are blocked, not warned. The system prevents conflicting rules from being saved.</td><td>A misconfigured rule that produces unexpected behavior at checkout is a support ticket. Blocking prevents the problem entirely.</td></tr>
+      <tr><td>P4</td><td>Calculation order is fixed: Sum products → Apply discount → Calculate fee on post-discount total → Determine final total → Split into installments (if applicable).</td><td>Consistent calculation order prevents reconciliation issues. Fees should reflect what is actually being charged, not the gross pre-discount amount.</td></tr>
+      <tr><td>P5</td><td>Installment Payments and Payment Method Discounts are mutually exclusive.</td><td>A "Pay Now" discount cannot co-exist with installment payments since installments are inherently deferred. Fees are not affected by this restriction.</td></tr>
+      <tr><td>P6</td><td>Percentage discounts and fees are capped at 100% and rounded to 2 decimal places.</td><td>Prevents negative invoice totals and fractional-cent amounts that QuickBooks cannot process.</td></tr>
+      <tr><td>P7</td><td>The UI never auto-deletes rules. All conflicts require the user to manually resolve them.</td><td>Auto-deletion is irreversible and unexpected. The admin must make intentional choices about which rule to remove.</td></tr>
+      <tr><td>P8</td><td>Advanced Rules builder is the power-user escape hatch. It must accommodate ALL possible pricing scenarios the system supports.</td><td>Quick rules are opinionated. Advanced Rules has no restrictions — any scenario a quick rule cannot handle must be buildable in Advanced Rules.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section" id="s3">
+  <div class="section-num">Section 3</div>
+  <div class="section-head">
+    <h2>Architecture Overview</h2>
+  </div>
+  <div class="sub">
+    <h3>Page Structure</h3>
+    <p>The Pricing Setup page is organized into four layers from top to bottom:</p>
+    <ol>
+      <li><strong>Topbar</strong> — Page title and Pricing Behavior button (opens stacking policy modal)</li>
+      <li><strong>Goal Cards Grid (3×2)</strong> — Five quick rule cards plus Advanced Rules card</li>
+      <li><strong>Your Active Rules list</strong> — All saved rules from all rule types in one unified list</li>
+      <li><strong>Installment Payments section</strong> — Collapsible section for installment payment configuration</li>
+    </ol>
+  </div>
+  <div class="sub">
+    <h3>Rule Data Model</h3>
+    <p>Every rule — regardless of which card created it — is stored as a rule object with the following shape:</p>
+    <ul>
+      <li><code>id</code> — Unique integer identifier</li>
+      <li><code>name</code> — Admin-defined rule name (required)</li>
+      <li><code>text</code> — HTML-formatted display string for the active rules list</li>
+      <li><code>summary</code> — Plain-text IF/THEN summary</li>
+      <li><code>config</code> — Full field snapshot for edit pre-population</li>
+      <li><code>goalId</code> — Parent goal card ID</li>
+      <li><code>off</code> — Boolean toggle state</li>
+      <li><code>color</code>, <code>chipBg</code>, <code>sub</code> — Visual metadata for the list display</li>
+    </ul>
+  </div>
+  <div class="sub">
+    <h3>Product Data</h3>
+    <p>The pricing rules interface references the following product data, pulled from the event's floor plan and product catalog:</p>
+    <table class="cond-table">
+      <thead><tr><th>Category</th><th>Products</th></tr></thead>
+      <tbody>
+        <tr><td>Packages</td><td>Platinum Sponsorship, Gold Sponsorship, Silver Sponsorship</td></tr>
+        <tr><td>Booths</td><td>Booth 100, Booth 200, Booth 300, Booth 400, Booth 500 (and all booths defined in floor plan)</td></tr>
+        <tr><td>Add-Ons</td><td>Wifi Sponsor, Lanyard Sponsor, Additional Booth Staff Pass</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sub">
+    <h3>Level / Tier Data</h3>
+    <p>Company levels available for discount targeting: <strong>All, Member, Non-Member, Platinum, Gold, Silver, Bronze</strong>. Levels are assigned at package purchase — purchasing a Gold Sponsorship assigns the company the Gold level, which then determines level-based discount eligibility.</p>
+  </div>
+  <div class="sub">
+    <h3>Company Data</h3>
+    <p>Individual companies (e.g. Amazon, Google, Apple, Zillow) can be targeted by name or by tag. Company tags are custom attributes set on the company record in ExpoGenie and are used as filter conditions in Advanced Rules.</p>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section" id="s4">
+  <div class="section-num">Section 4</div>
+  <div class="section-head">
+    <h2>Level-Based Discounts</h2>
+    <p>Define discounts based on company level (Sponsor Tier) or membership. The most commonly used rule type. Handles member vs non-member pricing and complimentary booth inclusions with packages.</p>
+  </div>
+  <div class="sub">
+    <h3>Form Fields</h3>
+    <div class="card-spec">
+      <div class="card-spec-head"><span class="card-id">Card: member</span><span class="card-name">Level-Based Discounts</span></div>
+      <div class="card-spec-body">
+        <div class="field-row"><div class="field-label">Rule Name</div><div class="field-value">Text input. Required. Placeholder: "e.g. Packages with Comped Booths". Blocked from saving if empty — field highlights red.</div></div>
+        <div class="field-row"><div class="field-label">Membership Level</div><div class="field-value">Multi-select dropdown. Options: All, Member, Non-Member, Platinum, Gold, Silver, Bronze. Stays open on selection. Required — must select at least one level.</div></div>
+        <div class="field-row"><div class="field-label">Discount Amount</div><div class="field-value">Number input. Percentage capped at 100. Required.</div></div>
+        <div class="field-row"><div class="field-label">Discount Type</div><div class="field-value">Select: % off | $ off</div></div>
+        <div class="field-row"><div class="field-label">Up to how many items?</div><div class="field-value">Number input. Optional. Leave blank for unlimited. Label: "item(s) per user". This controls the quantity cap for the discount (e.g. 100% off up to 1 booth per user).</div></div>
+        <div class="field-row"><div class="field-label">What does this apply to?</div><div class="field-value">Pill selector: All Products | Product Category | Individual Product. Default: All Products.</div></div>
+        <div class="field-row"><div class="field-label">Select Categories</div><div class="field-value">Revealed when Product Category is selected. Multi-select: Packages, Booths, Add-Ons.</div></div>
+        <div class="field-row"><div class="field-label">Select Products</div><div class="field-value">Revealed when Individual Product is selected. Grouped multi-select by category. Includes "Select on Floor Plan" button under Booths section.</div></div>
+        <div class="field-row"><div class="field-label">Preview Bar</div><div class="field-value">Dynamic. Updates in real time: "IF [levels] → THEN apply [amount] → TO [scope]". IF, THEN, TO are capitalized and bold.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Business Rules</h3>
+    <ul>
+      <li>Discount is applied per item, not per cart, unless "All Products" is selected</li>
+      <li>Quantity cap applies per user per order</li>
+      <li>100% off = complimentary item. This is how complimentary booth inclusions with packages are configured.</li>
+      <li>Level is determined at checkout based on the company's currently assigned level in ExpoGenie</li>
+      <li>Multiple Level-Based Discount rules can coexist — stacking policy (Section 9) determines which applies</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section" id="s5">
+  <div class="section-num">Section 5</div>
+  <div class="section-head">
+    <h2>Multi-Booth Pricing</h2>
+    <p>Set price breaks when users purchase more than one booth. Applies only to booths — not packages or add-ons. Cross-product quantity scenarios must use Advanced Rules.</p>
+  </div>
+  <div class="sub">
+    <h3>Form Fields</h3>
+    <div class="card-spec">
+      <div class="card-spec-head"><span class="card-id">Card: volume</span><span class="card-name">Multi-Booth Pricing</span></div>
+      <div class="card-spec-body">
+        <div class="field-row"><div class="field-label">Rule Name</div><div class="field-value">Text input. Required. Placeholder: "e.g. Booth Volume Discount".</div></div>
+        <div class="field-row"><div class="field-label">Rule Type</div><div class="field-value">Select: Tiered pricing | Buy X Get Y Free | Buy X Get Y % Off. Controls which tier section is displayed below.</div></div>
+        <div class="field-row"><div class="field-label">What does this apply to?</div><div class="field-value">Pill selector: All Booths | Individual Booths. No "All Products" or "Product Category" — booths only.</div></div>
+        <div class="field-row"><div class="field-label">Select Booths</div><div class="field-value">Revealed when Individual Booths is selected. Multi-select of individual booth numbers. Includes "Select on Floor Plan" button.</div></div>
+        <div class="field-row"><div class="field-label">Price Tiers (Tiered mode)</div><div class="field-value">Starts at 2nd item — 1st item is always standard price. Each tier row: ordinal label, amount input, type selector ($ off | % off). Percentage capped at 100. "+ Add another tier" button adds rows dynamically.</div></div>
+        <div class="field-row"><div class="field-label">Buy X Get Y Free</div><div class="field-value">Two number inputs: "Buy at least ___ item(s)" and "Get ___ item(s) free". Example shown below inputs.</div></div>
+        <div class="field-row"><div class="field-label">Buy X Get Y % Off</div><div class="field-value">Two number inputs: "Buy at least ___ item(s)" and "Get additional items ___% off". Percentage capped at 100.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Business Rules</h3>
+    <ul>
+      <li>First booth is always charged at standard price — tiers begin at the second booth</li>
+      <li>Spend Threshold rule type has been removed — belongs in Advanced Rules only</li>
+      <li>Add-Ons and Packages cannot be selected as scope — booths only</li>
+      <li>Fixed price override has been removed from tier types — use Advanced Rules if needed</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section" id="s6">
+  <div class="section-num">Section 6</div>
+  <div class="section-head">
+    <h2>Payment Method Rules</h2>
+    <p>Apply a discount or fee based on how the user chooses to pay. One direction per rule (discount OR fee, not both). Mutually exclusive with Payment Method Discounts when Installment Payments is enabled.</p>
+  </div>
+  <div class="sub">
+    <h3>Form Fields</h3>
+    <div class="card-spec">
+      <div class="card-spec-head"><span class="card-id">Card: paymethod</span><span class="card-name">Payment Method Rules</span></div>
+      <div class="card-spec-body">
+        <div class="field-row"><div class="field-label">Rule Name</div><div class="field-value">Text input. Required. Placeholder: "e.g. Credit Card Processing Fee or Pay Now Discount".</div></div>
+        <div class="field-row"><div class="field-label">Payment Method</div><div class="field-value">Pill selector: Credit Card | Invoice / Pay Later. Selects which payment method triggers this rule.</div></div>
+        <div class="field-row"><div class="field-label">Direction</div><div class="field-value">Pill selector: Discount | Fee. Switches the Amount label and type options accordingly.</div></div>
+        <div class="field-row"><div class="field-label">Amount</div><div class="field-value">Number input. Label changes to "Discount Amount" or "Fee Amount" based on direction.</div></div>
+        <div class="field-row"><div class="field-label">Type (Discount)</div><div class="field-value">Select: % off | $ off</div></div>
+        <div class="field-row"><div class="field-label">Type (Fee)</div><div class="field-value">Select: % of total | $ fixed</div></div>
+        <div class="field-row"><div class="field-label">Preview Bar</div><div class="field-value">Dynamic: "IF user pays by [method] → THEN [apply discount of / add a fee of] [amount]"</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Conflict Rules</h3>
+    <div class="notice"><strong>Payment Method Discount + Installments = blocked.</strong> If Installment Payments is enabled and the admin attempts to save a Payment Method Discount rule, the save is blocked with the message: "Installment Payments is currently enabled. Payment Method Discounts cannot be used at the same time. Disable Installment Payments first, or change this rule to a Fee instead." Payment Method Fees are NOT affected by this restriction.</div>
+    <div class="notice"><strong>Installments + existing Payment Method Discount rules = blocked.</strong> If Payment Method Discount rules already exist and the admin attempts to enable Installment Payments, the toggle is blocked with the message: "You have [N] active Payment Method Discount rule(s). Remove the discount rule(s) first. Payment Method Fees are unaffected."</div>
+  </div>
+</div>
+
+<!-- SECTION 7 -->
+<div class="section" id="s7">
+  <div class="section-num">Section 7</div>
+  <div class="section-head">
+    <h2>Discount Codes</h2>
+    <p>Promo codes that users enter at checkout for a discount. One code per order maximum in v1.</p>
+  </div>
+  <div class="sub">
+    <h3>Form Fields</h3>
+    <div class="card-spec">
+      <div class="card-spec-head"><span class="card-id">Card: promo</span><span class="card-name">Discount Codes</span></div>
+      <div class="card-spec-body">
+        <div class="field-row"><div class="field-label">Rule Name</div><div class="field-value">Text input. Required. Placeholder: "e.g. VIP Early Bird Discount".</div></div>
+        <div class="field-row"><div class="field-label">Discount Code</div><div class="field-value">Text input. Auto-uppercases on input. Monospaced font. Hint: "Codes are case-insensitive at checkout." Required.</div></div>
+        <div class="field-row"><div class="field-label">Discount Amount</div><div class="field-value">Number input. Required.</div></div>
+        <div class="field-row"><div class="field-label">Discount Type</div><div class="field-value">Select: % off | $ off | Free item. Percentage capped at 100.</div></div>
+        <div class="field-row"><div class="field-label">What does this apply to?</div><div class="field-value">Pill selector: Entire Cart | Product Category | Individual Product.</div></div>
+        <div class="field-row"><div class="field-label">Total uses</div><div class="field-value">Number input. Optional. Placeholder: "Unlimited". Maximum times this code can be used across all users.</div></div>
+        <div class="field-row"><div class="field-label">Uses per user</div><div class="field-value">Number input. Optional. Placeholder: "Unlimited". Maximum times one user can use this code.</div></div>
+        <div class="field-row"><div class="field-label">Expiration Date</div><div class="field-value">Date picker. Optional.</div></div>
+        <div class="field-row"><div class="field-label">Internal Notes</div><div class="field-value">Textarea. Optional. Admin-facing only, never shown to users.</div></div>
+        <div class="field-row"><div class="field-label">Preview Bar</div><div class="field-value">Dynamic: "Users who enter [CODE] at checkout receive [amount] off"</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Business Rules</h3>
+    <ul>
+      <li>One discount code per order maximum in v1</li>
+      <li>Code validation runs at both code creation time and at checkout (see Edge Case E1)</li>
+      <li>Codes are case-insensitive at checkout but stored in uppercase</li>
+      <li>If a code expires, it is silently invalid at checkout — user sees a generic "invalid code" message</li>
+      <li>If total uses is reached, further redemptions are rejected at checkout</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="section" id="s8">
+  <div class="section-num">Section 8</div>
+  <div class="section-head">
+    <h2>Advanced Rules Builder</h2>
+    <p>A power-user if/then rule builder supporting all possible pricing configurations. All rules that can be created via quick cards can also be created here, plus complex scenarios that quick cards cannot handle.</p>
+  </div>
+  <div class="sub">
+    <h3>IF Conditions</h3>
+    <p>Conditions can be combined with AND (all must be true) or ANY (at least one must be true). Multiple condition rows can be added. Each row has a field selector, an operator, and a value.</p>
+    <table class="cond-table">
+      <thead><tr><th>Field</th><th>Operators</th><th>Values</th></tr></thead>
+      <tbody>
+        <tr><td>Company</td><td>is / is not</td><td>Amazon, Google, Apple, Zillow (all companies in event)</td></tr>
+        <tr><td>Company Tag</td><td>includes / excludes</td><td>All tags defined on company records in ExpoGenie</td></tr>
+        <tr><td>Level / Tier</td><td>is / is not</td><td>All, Member, Non-Member, Platinum, Gold, Silver, Bronze</td></tr>
+        <tr><td>Product Purchased</td><td>includes / excludes</td><td>All products across all categories</td></tr>
+        <tr><td>Quantity Purchased</td><td>is at least / is exactly / is more than</td><td>Number input</td></tr>
+        <tr><td>Product Category</td><td>includes / excludes</td><td>Packages, Booths, Add-Ons</td></tr>
+        <tr><td>Individual Product</td><td>includes / excludes</td><td>All products (grouped by category)</td></tr>
+        <tr><td>Payment Method</td><td>is</td><td>Pay Now, Pay Later</td></tr>
+        <tr><td>Payment Amount</td><td>is</td><td>Pay in Full, Partial Payment</td></tr>
+        <tr><td>Spend Amount</td><td>greater than / less than</td><td>Dollar amount input (cart total threshold)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sub">
+    <h3>THEN Actions</h3>
+    <table class="cond-table">
+      <thead><tr><th>Action</th><th>Fields</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Apply Discount</td><td>Amount (number), Type (% off | $ off)</td><td>Percentage capped at 100. Applies to scope defined in "Applies To".</td></tr>
+        <tr><td>Add Fee</td><td>Amount (number), Type ($ fixed | % of cart)</td><td>Fee is calculated on post-discount total per Principle P4.</td></tr>
+        <tr><td>Set Fixed Price</td><td>Dollar amount</td><td>Overrides the product's standard price entirely. Use with caution.</td></tr>
+        <tr><td>Include Free Item</td><td>Product selector, Quantity mode (1:1 ratio | Fixed), Quantity (if fixed)</td><td>1:1 ratio: one free item per unit purchased (scaling). Fixed: set number regardless of quantity. "User selects at checkout" is a valid product option — requires checkout UI to prompt user for product selection.</td></tr>
+        <tr><td>Restrict Purchase</td><td>Level Purchasability (checkboxes), Company Overrides (checkboxes)</td><td>Mirrors floor plan's Level Purchasability and User Purchasability fields. Rules created here must sync to floor plan and vice versa. Flagged as requiring e2e bidirectional sync. Read-only floor plan rules appear in the list tagged "Floor Plan Rule".</td></tr>
+      </tbody>
+    </table>
+    <div class="notice"><strong>Restrict Purchase — v1 scope:</strong> The UI for Restrict Purchase is built in the prototype. Backend bidirectional sync between Pricing Rules and the Floor Plan is required before this action can ship. Flag for e2e as a separate implementation task (see OD-07).</div>
+  </div>
+  <div class="sub">
+    <h3>Applies To (Scope)</h3>
+    <p>Available for all actions except Restrict Purchase (which has its own built-in scope):</p>
+    <ul>
+      <li><strong>Entire Cart</strong> — rule applies to the full order total</li>
+      <li><strong>Product Category</strong> — reveals multi-select of Packages, Booths, Add-Ons</li>
+      <li><strong>Individual Product</strong> — reveals grouped product picker across all categories</li>
+      <li><strong>Select on Floor Plan</strong> — opens the floor plan picker modal; selected booths are stored and displayed as a comma-separated list</li>
+    </ul>
+  </div>
+  <div class="sub">
+    <h3>Live Preview Bar</h3>
+    <p>Updates in real time as the admin builds the rule. Format:</p>
+    <p><strong>IF</strong> [condition 1] AND/OR [condition 2] → <strong>THEN</strong> [action] → <strong>TO</strong> [scope]</p>
+    <p>AND and OR are displayed as colored badge chips. If no conditions or action are configured, the bar shows: "Configure conditions and an action above to see your rule previewed here."</p>
+  </div>
+  <div class="sub">
+    <h3>Conflict Detection</h3>
+    <p>On every keystroke/change in the builder, the system checks for conflicts:</p>
+    <ul>
+      <li><strong>Duplicate name</strong> — if an advanced rule with the same name already exists, save is blocked. Excludes the rule being edited.</li>
+      <li><strong>Level + discount overlap</strong> — if the rule targets a specific level with a discount, and an existing Level-Based Discount rule already targets that same level and product scope, a conflict is flagged and save is blocked.</li>
+    </ul>
+    <p>When a conflict is detected, the red conflict banner appears above the save button and the Save button is disabled (opacity 40%, cursor not-allowed). The message identifies the conflicting rule by name and instructs the admin to contact ExpoGenie support if they cannot resolve it.</p>
+  </div>
+  <div class="sub">
+    <h3>Edit Pre-population</h3>
+    <p>When an admin clicks edit on any advanced rule, the builder modal opens with all fields pre-populated from the rule's stored config object. This includes:</p>
+    <ul>
+      <li>Rule name</li>
+      <li>Match mode (ALL/ANY)</li>
+      <li>All condition rows (field, operator, value)</li>
+      <li>Action type and all action-specific values</li>
+      <li>Scope selection and any product/booth selections</li>
+    </ul>
+    <p>Saving an edited rule updates it in place — it does not create a duplicate.</p>
+  </div>
+  <div class="sub">
+    <h3>Floor Plan Rules</h3>
+    <p>Rules created via the Floor Plan's Level Purchasability and User Purchasability fields appear in the Advanced Rules section of the active rules list as read-only entries tagged "Floor Plan Rule" (teal chip). These rules cannot be edited from the Pricing Rules interface — they must be edited from the Floor Plan. This enforces a single source of truth.</p>
+  </div>
+</div>
+
+<!-- SECTION 9 -->
+<div class="section" id="s9">
+  <div class="section-num">Section 9</div>
+  <div class="section-head">
+    <h2>Pricing Behavior (Stacking Policy)</h2>
+    <p>Global settings controlling how multiple discount rules interact when a user qualifies for more than one simultaneously. Accessible via the "Pricing Behavior" button in the topbar.</p>
+  </div>
+  <div class="sub">
+    <h3>Stacking Modes</h3>
+    <table class="cond-table">
+      <thead><tr><th>Mode</th><th>Behavior</th><th>Follow-up Required</th><th>Backend Status</th></tr></thead>
+      <tbody>
+        <tr><td>Best discount wins (default)</td><td>Applies whichever single discount saves the user the most. All others ignored.</td><td>Optional: Maximum Discount Cap</td><td>✅ Ship in v1</td></tr>
+        <tr><td>Stack all applicable discounts</td><td>All eligible discounts combine and apply together.</td><td>Maximum Discount Cap is required — blocks save if blank</td><td>⚠️ Requires backend implementation</td></tr>
+        <tr><td>Use priority order</td><td>The discount rule with the highest priority (position 1 in the list) wins; all others ignored.</td><td>Priority List — drag-to-reorder list of all discount rules</td><td>⚠️ Requires backend implementation</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sub">
+    <h3>Maximum Discount Cap</h3>
+    <p>An optional (required for Stack all mode) hard ceiling on the total discount any single order can receive. Expressed as a percentage. No order will be discounted more than this percentage regardless of stacking mode. Default value: 30%.</p>
+  </div>
+  <div class="sub">
+    <h3>Priority Order List</h3>
+    <p>Appears only when "Use priority order" is selected. Shows all discount rules (Level-Based, Multi-Booth, Promo Codes, and Advanced discount rules only — fees and Restrict Purchase are excluded). Admin drags rows to reorder. Priority 1 = highest priority = wins when multiple rules qualify. Priority numbers update automatically as rows are dragged.</p>
+    <p>If no discount rules exist, a dashed empty state is shown: "No discount rules created yet. Add rules first, then set their priority here."</p>
+  </div>
+  <div class="sub">
+    <h3>Promo Code Stacking</h3>
+    <p>Checkbox: "Allow promo codes to stack on top of automatic discounts." When unchecked (default), promo codes are treated as regular discounts under the active stacking mode. When checked, promo codes are layered on top of whatever automatic discount already applied, regardless of stacking mode.</p>
+  </div>
+  <div class="sub">
+    <h3>At-a-Glance Cells</h3>
+    <p>Three cells at the top of the Pricing Behavior modal show the currently saved state at a glance: When discounts conflict / Maximum cap / Code stacking. These update every time Save Settings is clicked.</p>
+  </div>
+</div>
+
+<!-- SECTION 10 -->
+<div class="section" id="s10">
+  <div class="section-num">Section 10</div>
+  <div class="section-head">
+    <h2>Installment Payments</h2>
+    <p>Allows event organizers to let exhibitors split their final invoice total into multiple installment payments. Completely separate from discount and fee rules — installments operate on the final net total after all pricing rules have resolved.</p>
+  </div>
+  <div class="sub">
+    <h3>Configuration Fields</h3>
+    <div class="card-spec">
+      <div class="card-spec-head"><span class="card-id">Section: pay-section</span><span class="card-name">Installment Payments</span></div>
+      <div class="card-spec-body">
+        <div class="field-row"><div class="field-label">Enable/Disable Toggle</div><div class="field-value">Main toggle that enables or disables installment payments for the event. Blocked if Payment Method Discount rules exist.</div></div>
+        <div class="field-row"><div class="field-label">Optional / Mandatory</div><div class="field-value">Admin defines whether installments are optional (exhibitor can choose) or mandatory (all qualifying orders must pay in installments).</div></div>
+        <div class="field-row"><div class="field-label">Number of Installments</div><div class="field-value">How many payments are allowed (2, 3, 4, etc.).</div></div>
+        <div class="field-row"><div class="field-label">Min per installment</div><div class="field-value">Optional. Minimum dollar amount per installment payment.</div></div>
+        <div class="field-row"><div class="field-label">Max per installment</div><div class="field-value">Optional. Maximum dollar amount per installment payment.</div></div>
+        <div class="field-row"><div class="field-label">Applies to (conditions)</div><div class="field-value">Pill selector: All Products | Product Category | Individual Product. Controls which products/orders qualify for installments.</div></div>
+        <div class="field-row"><div class="field-label">Payment Methods</div><div class="field-value">Which payment methods are eligible for installments: Credit Card | Invoice/Pay Later | Both.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Calculation Order with Installments</h3>
+    <p>When installment payments are active, the full calculation sequence is:</p>
+    <ol>
+      <li>Sum product prices at full list price</li>
+      <li>Apply discount (if any) as a negative line item</li>
+      <li>Calculate fee on post-discount total (if any) per Principle P4</li>
+      <li>Determine final total</li>
+      <li>Split final total into N installments per the configured split</li>
+    </ol>
+    <p>The discount and fee are never split or allocated across installments individually. The installment amounts reflect a proportional share of the final total.</p>
+  </div>
+  <div class="sub">
+    <h3>Installment Invoice Display</h3>
+    <p>The invoice shows all product lines at full list price, discount line items, fee line items (identical to non-installment orders), followed by a Payment Schedule table showing each installment, its amount, and its status (Due Now / Pending). See EG-FR-2026-001 Addendum for full invoice mockups (I1–I4).</p>
+    <p>The first installment is always due at checkout. Subsequent installments are invoiced separately.</p>
+  </div>
+  <div class="sub">
+    <h3>Rounding on Uneven Splits</h3>
+    <p>When the total does not divide evenly across installments: round each installment down, add the remainder to the final payment. This ensures the first payment is never inflated. See Open Decision OD-05 for Dominica's QB confirmation.</p>
+  </div>
+</div>
+
+<!-- SECTION 11 -->
+<div class="section" id="s11">
+  <div class="section-num">Section 11</div>
+  <div class="section-head">
+    <h2>Validation &amp; Conflict Rules</h2>
+  </div>
+  <div class="sub">
+    <h3>Rule-Level Validations</h3>
+    <table class="val-table">
+      <thead><tr><th>Trigger</th><th>Result</th><th>Message</th></tr></thead>
+      <tbody>
+        <tr><td>Save any rule with no name</td><td><span class="block">BLOCK</span></td><td>Name field highlights red. Save prevented.</td></tr>
+        <tr><td>Discount % exceeds 100</td><td><span class="block">BLOCK</span></td><td>Value is automatically capped to 100 on input — user cannot type more than 100 in a % field.</td></tr>
+        <tr><td>Fixed discount amount exceeds product price</td><td><span class="block">BLOCK</span></td><td>"Discount amount cannot exceed the product list price. Use a 100% percentage code to fully comp this product." — validates at creation and at checkout.</td></tr>
+        <tr><td>Fixed discount amount exceeds cart total</td><td><span class="warn">WARN</span></td><td>Discount is capped at cart subtotal. Total Due = $0.00. Exhibitor sees "No payment required for this order."</td></tr>
+        <tr><td>Advanced Rule: duplicate name</td><td><span class="block">BLOCK</span></td><td>"An advanced rule named [name] already exists. Please use a unique name." Save button disabled.</td></tr>
+        <tr><td>Advanced Rule: same level + discount + same scope as existing level rule</td><td><span class="block">BLOCK</span></td><td>Conflict banner identifies the overlapping rule. Save button disabled.</td></tr>
+        <tr><td>Stack all mode: save with no cap</td><td><span class="block">BLOCK</span></td><td>Cap field highlights red. "A discount cap is required when stacking is enabled."</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sub">
+    <h3>Cross-Feature Conflict Rules</h3>
+    <table class="val-table">
+      <thead><tr><th>Scenario</th><th>Result</th><th>Message</th></tr></thead>
+      <tbody>
+        <tr><td>Save Payment Method Discount when Installments enabled</td><td><span class="block">BLOCK</span></td><td>"Installment Payments is currently enabled. Payment Method Discounts cannot be used at the same time. Disable Installment Payments first, or change this rule to a Fee instead."</td></tr>
+        <tr><td>Enable Installments when Payment Method Discount rules exist</td><td><span class="block">BLOCK</span></td><td>"You have [N] active Payment Method Discount rule(s). Remove the discount rule(s) first. Payment Method Fees are unaffected."</td></tr>
+        <tr><td>Payment Method Fee + Installments</td><td><span class="ok">ALLOWED</span></td><td>No restriction. Fee is included in the total before installment split.</td></tr>
+        <tr><td>Level-Based Discount + Installments</td><td><span class="ok">ALLOWED</span></td><td>Discount reduces total, installments split the net result.</td></tr>
+        <tr><td>Promo Code + Installments</td><td><span class="ok">ALLOWED</span></td><td>Code reduces total, installments split the net result.</td></tr>
+        <tr><td>Multi-Booth Pricing + Installments</td><td><span class="ok">ALLOWED</span></td><td>Price break reduces total, installments split the net result.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 12 -->
+<div class="section" id="s12">
+  <div class="section-num">Section 12</div>
+  <div class="section-head">
+    <h2>Scenario Testing</h2>
+    <p>The following scenarios validate that the pricing rules system can accommodate every real-world event pricing configuration. Organized from simplest single-rule cases to complex multi-rule combinations and edge case validations. Each scenario specifies the exact configuration, expected calculation, and pass/fail result.</p>
+  </div>
+
+  <div class="sub"><h3>Group A — Simple Single-Rule Scenarios (Quick Cards)</h3></div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S1</span><h3>Level-Based % Discount — All Products</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level companies get 10% off all products at checkout.</p>
+      <p><strong>Config:</strong> Level-Based Discounts → Levels: Gold → 10% off → All Products</p>
+      <p><strong>Calc:</strong> $1,200 cart → −$120 (10%) → $1,080 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S2</span><h3>Level-Based $ Discount — All Products</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Member level companies get $100 off all products.</p>
+      <p><strong>Config:</strong> Level-Based Discounts → Levels: Member → $100 off → All Products</p>
+      <p><strong>Calc:</strong> $1,200 cart → −$100 → $1,100 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S3</span><h3>Level-Based % Discount — Product Category</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level companies get 10% off Booths only. Packages and Add-Ons are full price.</p>
+      <p><strong>Config:</strong> Level-Based Discounts → Levels: Gold → 10% off → Product Category: Booths</p>
+      <p><strong>Calc:</strong> $1,000 booth → −$100 (10%) + $200 staff pass full price → $1,100 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S4</span><h3>Level-Based % Discount — Individual Products via Floor Plan</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level companies get 15% off Booth 100 and Booth 200 only (selected via floor plan picker).</p>
+      <p><strong>Config:</strong> Level-Based Discounts → Levels: Gold → 15% off → Individual Product → Select on Floor Plan → Booth 100, Booth 200</p>
+      <div class="scenario-result">✅ PASSES — Floor plan picker returns selected booths as pills in the product field.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S5</span><h3>Level-Based Discount — Multiple Levels</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Both Gold and Platinum level companies get 10% off all booths.</p>
+      <p><strong>Config:</strong> Level-Based Discounts → Levels: Gold, Platinum → 10% off → Product Category: Booths</p>
+      <div class="scenario-result">✅ PASSES — Multi-select level field accepts both levels simultaneously.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S6</span><h3>Level-Based Discount — With Quantity Cap</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level companies get 100% off (complimentary) up to 1 booth per user.</p>
+      <p><strong>Config:</strong> Level-Based Discounts → Levels: Gold → 100% off → Up to: 1 item(s) per user → Product Category: Booths</p>
+      <p><strong>Calc:</strong> 1st booth $1,000 → −$1,000 (comped). 2nd booth $1,000 → full price (cap reached). Total: $1,000</p>
+      <div class="scenario-result">✅ PASSES — Quantity cap limits the discount to the first qualifying item. This is the standard configuration for complimentary booth inclusions with sponsorship packages.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S7</span><h3>Multi-Booth Pricing — Tiered $ Off</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> 1st booth: standard price. 2nd booth: $100 off. 3rd+ booths: $200 off each.</p>
+      <p><strong>Config:</strong> Multi-Booth Pricing → Tiered pricing → 2nd item: $100 $ off → 3rd+ items: $200 $ off → All Booths</p>
+      <p><strong>Calc (3 booths at $1,000 each):</strong> $1,000 + $900 + $800 = $2,700 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S8</span><h3>Multi-Booth Pricing — Tiered % Off</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> 1st booth: standard. 2nd booth: 10% off. 3rd+ booths: 20% off each.</p>
+      <p><strong>Config:</strong> Multi-Booth Pricing → Tiered pricing → 2nd item: 10% off → 3rd+ items: 20% off → All Booths</p>
+      <p><strong>Calc (3 booths at $1,000):</strong> $1,000 + $900 + $800 = $2,700 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S9</span><h3>Multi-Booth Pricing — Tiered Mixed Types</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> 2nd booth: $100 off. 3rd+ booths: 20% off. Mix of $ off and % off tiers.</p>
+      <p><strong>Config:</strong> Multi-Booth Pricing → Tiered → 2nd item: $100 $ off → 3rd+ items: 20% off → All Booths</p>
+      <div class="scenario-result">✅ PASSES — Each tier row independently selects $ off or % off.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S10</span><h3>Multi-Booth Pricing — Buy X Get Y Free</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Buy 2 booths, get the 3rd free.</p>
+      <p><strong>Config:</strong> Multi-Booth Pricing → Buy X Get Y Free → Buy at least: 2 → Get: 1 free → All Booths</p>
+      <p><strong>Calc (3 booths at $1,000):</strong> $1,000 + $1,000 + $0 = $2,000 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S11</span><h3>Multi-Booth Pricing — Buy X Get Y % Off</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Buy 2 booths, get 25% off every additional booth.</p>
+      <p><strong>Config:</strong> Multi-Booth Pricing → Buy X Get Y % Off → Buy at least: 2 → 25% off additional → All Booths</p>
+      <p><strong>Calc (3 booths at $1,000):</strong> $1,000 + $1,000 + $750 = $2,750 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S12</span><h3>Multi-Booth Pricing — Individual Booths Only</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Tiered pricing applies only to Booth 100, 200, and 300 — not all booths.</p>
+      <p><strong>Config:</strong> Multi-Booth Pricing → Tiered → 2nd item: $100 off → Individual Booths: Booth 100, Booth 200, Booth 300</p>
+      <div class="scenario-result">✅ PASSES — Booth 400 and 500 are unaffected by this rule.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S13</span><h3>Payment Method Fee — CC % of Total</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Credit card orders incur a 3% processing fee on the post-discount total.</p>
+      <p><strong>Config:</strong> Payment Method Rules → Credit Card → Fee → 3% of total</p>
+      <p><strong>Calc:</strong> $1,200 cart → +$36 fee → $1,236 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S14</span><h3>Payment Method Fee — Invoice $ Fixed</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Invoice/Pay Later orders incur a flat $25 administrative fee.</p>
+      <p><strong>Config:</strong> Payment Method Rules → Invoice / Pay Later → Fee → $25 fixed</p>
+      <p><strong>Calc:</strong> $1,200 cart → +$25 → $1,225 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S15</span><h3>Payment Method Discount — Pay Now % Off</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Users who pay by credit card immediately get 2% off their order (early payment incentive).</p>
+      <p><strong>Config:</strong> Payment Method Rules → Credit Card → Discount → 2% off</p>
+      <p><strong>Calc:</strong> $1,200 cart → −$24 → $1,176 total</p>
+      <div class="scenario-result">✅ PASSES — Note: incompatible with Installment Payments (blocked if installments enabled).</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S16</span><h3>Discount Code — Cart-Level $ Off</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Promo code SAVE100 gives $100 off the entire cart.</p>
+      <p><strong>Config:</strong> Discount Codes → Code: SAVE100 → $100 off → Entire Cart</p>
+      <p><strong>Calc:</strong> $1,200 cart → −$100 → $1,100 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S17</span><h3>Discount Code — Cart-Level % Off</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Promo code EXPO2026 gives 10% off the entire cart.</p>
+      <p><strong>Config:</strong> Discount Codes → Code: EXPO2026 → 10% off → Entire Cart</p>
+      <p><strong>Calc:</strong> $1,200 cart → −$120 → $1,080 total</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S18</span><h3>Discount Code — Product-Level $ Off</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Promo code STAFFPASS gives $50 off the Booth Staff Pass only.</p>
+      <p><strong>Config:</strong> Discount Codes → Code: STAFFPASS → $50 off → Individual Product: Booth Staff Pass</p>
+      <p><strong>Calc:</strong> $1,000 booth (full) + $200 pass − $50 = $1,150 total</p>
+      <div class="scenario-result">✅ PASSES — Discount maps as product-level line item in QB per EG-FR-2026-001 D1.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S19</span><h3>Discount Code — Category-Level % Off</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Promo code BOOTHSALE gives 15% off all Booth products.</p>
+      <p><strong>Config:</strong> Discount Codes → Code: BOOTHSALE → 15% off → Product Category: Booths</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S20</span><h3>Discount Code — With Usage Limits and Expiration</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Promo code VIP50 gives $50 off. Max 20 total uses, 1 per user. Expires April 30.</p>
+      <p><strong>Config:</strong> Discount Codes → Code: VIP50 → $50 off → Entire Cart → Total uses: 20 → Uses per user: 1 → Expiry: April 30</p>
+      <div class="scenario-result">✅ PASSES — All three limit types are enforced independently at checkout.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S21</span><h3>Simple Installment Payments — No Discount, No Fee</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Exhibitor pays a $1,200 order in 2 equal installments.</p>
+      <p><strong>Config:</strong> Installment Payments → 2 payments → Optional → All Products → Both payment methods</p>
+      <p><strong>Calc:</strong> $1,200 total → Payment 1: $600 (due at checkout) → Payment 2: $600 (invoiced)</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="sub"><h3>Group B — Two-Rule Combinations</h3></div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S22</span><h3>Level Discount + CC Processing Fee</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level gets 10% off. Order paid by CC incurs 3% fee. Fee calculated on post-discount total.</p>
+      <p><strong>Config:</strong> Rule 1: Level-Based → Gold → 10% off → All Products. Rule 2: Payment Method → CC → 3% fee</p>
+      <p><strong>Calc:</strong> $1,200 − $120 (10%) = $1,080 → + $32.40 (3% of $1,080) = $1,112.40 total</p>
+      <div class="scenario-result">✅ PASSES — Fee correctly calculated on post-discount total per Principle P4.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S23</span><h3>Level Discount + Promo Code (Best Discount Wins)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level qualifies for 10% off ($120). Also has promo code for $150 off. Stacking mode: Best discount wins.</p>
+      <p><strong>Calc:</strong> $1,200 cart. Level discount = $120. Code = $150. Code wins. Total: $1,200 − $150 = $1,050</p>
+      <div class="scenario-result">✅ PASSES — System evaluates both and applies the larger saving. Level discount is ignored.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S24</span><h3>Level Discount + Promo Code (Stack All)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level qualifies for 10% off ($120). Promo code EXPO2026 gives $50 off. Stacking mode: Stack all. Cap: 30%.</p>
+      <p><strong>Calc:</strong> $1,200 − $120 − $50 = $1,030. Combined discount = $170 (14.2%) — under 30% cap. Total: $1,030</p>
+      <div class="scenario-result">✅ PASSES — Both discounts stack. Cap not triggered.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S25</span><h3>Level Discount + Promo Code (Stack All — Cap Triggered)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level qualifies for 20% off ($240). Promo code gives 15% off ($180). Stacking mode: Stack all. Cap: 30% ($360).</p>
+      <p><strong>Calc:</strong> Combined discount = $420 → exceeds $360 cap → capped at $360. Total: $1,200 − $360 = $840</p>
+      <div class="scenario-result">✅ PASSES — Cap correctly limits combined discount to 30% of subtotal.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S26</span><h3>Level Discount + Promo Code (Priority Order)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level qualifies for 10% off ($120). Promo code gives $150 off. Priority order: Level-Based Discounts = Priority 1.</p>
+      <p><strong>Calc:</strong> Priority 1 rule (Level-Based, $120) wins regardless of amount. Total: $1,200 − $120 = $1,080</p>
+      <div class="scenario-result">✅ PASSES — Priority order overrides best-value logic. Level discount wins even though the promo code would save more.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S27</span><h3>Promo Code + Installments</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Exhibitor applies EXPO2026 (10% off cart) on a $1,200 order and pays in 2 installments.</p>
+      <p><strong>Calc:</strong> $1,200 − $120 = $1,080 → Payment 1: $540 → Payment 2: $540</p>
+      <div class="scenario-result">✅ PASSES — Discount applied first, installments split the net total.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S28</span><h3>CC Fee + Installments</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Exhibitor pays a $1,200 order by credit card (3% fee) in 2 installments.</p>
+      <p><strong>Calc:</strong> $1,200 + $36 (3% CC fee) = $1,236 → Payment 1: $618 → Payment 2: $618</p>
+      <div class="scenario-result">✅ PASSES — CC fee included in total before split. Each installment includes a proportional share of the fee.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S29</span><h3>Multi-Booth Pricing + Level Discount (Same Order)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level gets 10% off booths (Level-Based). The order also has 3 booths triggering tiered pricing ($100 off 2nd). Both rules apply. Stacking mode: Best discount wins per item.</p>
+      <p><strong>Scenario clarification:</strong> Level discount (10% = $100 per $1,000 booth) vs tiered ($100 off 2nd booth). These are equal for the 2nd item. For 3rd item: 10% = $100 off vs tiered = $0 additional. Level discount wins for 3rd booth.</p>
+      <div class="scenario-result">✅ PASSES — Both rules are evaluated. Best wins per the active stacking policy.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S30</span><h3>Two Level Rules — Different Levels</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold gets 10% off booths. Silver gets 5% off booths. Both rules coexist. A Gold company gets 10%. A Silver company gets 5%.</p>
+      <p><strong>Config:</strong> Rule 1: Level-Based → Gold → 10% off → Booths. Rule 2: Level-Based → Silver → 5% off → Booths</p>
+      <div class="scenario-result">✅ PASSES — Rules target different levels and do not conflict. Each company is evaluated against their assigned level.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S31</span><h3>Installment Payments — 3 Installments, Uneven Split</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Exhibitor pays $1,100 in 3 installments.</p>
+      <p><strong>Calc:</strong> $1,100 ÷ 3 = $366.66 per installment. Remainder: $0.02. Final installment = $366.68. Payments: $366.66 + $366.66 + $366.68 = $1,100.00</p>
+      <div class="scenario-result">✅ PASSES — Round-down-remainder-to-last logic ensures the total is preserved exactly. See OD-05 for QB treatment.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S32</span><h3>Mandatory Installments</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin sets installments to mandatory. All qualifying orders must pay in 2 installments — the exhibitor cannot choose to pay in full at checkout.</p>
+      <p><strong>Config:</strong> Installment Payments → Mandatory → 2 payments → All Products</p>
+      <div class="scenario-result">✅ PASSES — UI supports mandatory/optional toggle. Checkout must enforce this by removing the "Pay in full" option for qualifying orders.</div>
+    </div>
+  </div>
+
+  <div class="sub"><h3>Group C — Complex Multi-Rule Combinations</h3></div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S33</span><h3>Level Discount + CC Fee + Installments</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level (10% off). CC processing fee (3%). 2 installments.</p>
+      <p><strong>Calc:</strong> $1,200 − $120 = $1,080 → + $32.40 (3% of $1,080) = $1,112.40 → Payment 1: $556.20 → Payment 2: $556.20</p>
+      <div class="scenario-result">✅ PASSES — Correct order: discount → fee on post-discount → split.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S34</span><h3>Promo Code + CC Fee + Installments (Full Combined)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Exhibitor applies EXPO2026 ($100 off cart). Pays by CC (3% fee). 2 installments 50/50.</p>
+      <p><strong>Calc:</strong> $1,200 − $100 = $1,100 → + $33 (3% of $1,100) = $1,133 → Payment 1: $566.50 → Payment 2: $566.50</p>
+      <div class="scenario-result">✅ PASSES — Matches Scenario I4 in EG-FR-2026-001 Addendum exactly.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S35</span><h3>Level Discount + Promo Code + CC Fee + Installments</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level (10% off = $120). Promo code SAVE50 ($50 off cart). Stacking: Stack all (cap 30%). CC fee 3%. 2 installments.</p>
+      <p><strong>Calc:</strong> $1,200 − $120 − $50 = $1,030 (discount $170, 14.2% — under cap) → + $30.90 (3% of $1,030) = $1,060.90 → Payment 1: $530.45 → Payment 2: $530.45</p>
+      <div class="scenario-result">✅ PASSES — All four mechanisms interact correctly. Calculation order strictly enforced.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S36</span><h3>Multi-Booth Pricing + CC Fee + Installments</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> 3 booths at $1,000 each. Tiered pricing: 2nd booth $100 off, 3rd+ $200 off. CC fee 3%. 2 installments.</p>
+      <p><strong>Calc:</strong> $1,000 + $900 + $800 = $2,700 → + $81 (3% of $2,700) = $2,781 → Payment 1: $1,390.50 → Payment 2: $1,390.50</p>
+      <div class="scenario-result">✅ PASSES</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S37</span><h3>Gold Package — 1 Complimentary Booth per Package (1:1 Scaling)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Purchasing 1 Gold Sponsorship includes 1 free booth. Purchasing 2 Gold Sponsorships includes 2 free booths. User selects their booth(s) at checkout.</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Product Purchased includes Gold Sponsorship → THEN Include Free Item → User selects at checkout → 1 per item purchased (1:1)</p>
+      <div class="scenario-result">✅ PASSES — 1:1 ratio mode scales automatically. Checkout UI must prompt booth selection (see OD-10, Task T18–T19).</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S38</span><h3>Platinum Package — 2 Fixed Complimentary Add-Ons</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Purchasing a Platinum Sponsorship automatically includes 2 Wifi Sponsor add-ons at no charge, regardless of quantity purchased.</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Product Purchased includes Platinum Sponsorship → THEN Include Free Item → Wifi Sponsor → Fixed quantity: 2</p>
+      <div class="scenario-result">✅ PASSES — Fixed quantity mode gives exactly 2 free items regardless of how many Platinum Sponsorships are purchased.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S39</span><h3>Company-Specific Discount (Named Company)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Amazon gets a special $200 off Gold Sponsorship, regardless of their assigned level.</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Company is Amazon AND Product Purchased includes Gold Sponsorship → THEN Apply Discount $200 off → Individual Product: Gold Sponsorship</p>
+      <div class="scenario-result">✅ PASSES — Company condition targets Amazon specifically. No other company is affected.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S40</span><h3>Company Tag-Based Discount</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> All companies tagged "nonprofit" get 15% off all products.</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Company Tag includes nonprofit → THEN Apply Discount 15% off → Entire Cart</p>
+      <div class="scenario-result">✅ PASSES — Company Tag is a supported IF condition. Tags are pulled from company records in ExpoGenie.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S41</span><h3>Spend Threshold Discount</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> If a cart total exceeds $3,000, the exhibitor receives $200 off their entire order.</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Spend Amount greater than $3,000 → THEN Apply Discount $200 off → Entire Cart</p>
+      <p><strong>Calc (cart: $3,200):</strong> $3,200 − $200 = $3,000 total</p>
+      <div class="scenario-result">✅ PASSES — Spend Amount is a supported IF condition in Advanced Rules only.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S42</span><h3>Quantity-Based Discount — Multiple Sponsorships</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Purchasing 2 or more Platinum Sponsorships gives 10% off each Platinum Sponsorship.</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Product Purchased includes Platinum Sponsorship AND Quantity Purchased is at least 2 → THEN Apply Discount 10% off → Individual Product: Platinum Sponsorship</p>
+      <div class="scenario-result">✅ PASSES — Quantity Purchased condition with Product Purchased condition using AND logic.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S43</span><h3>Pay in Full Discount (Advanced)</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Users who choose to Pay in Full receive 5% off their entire cart. (Advanced Rules version — compatible with installments being enabled since this targets payment amount, not method.)</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Payment Amount is Pay in Full → THEN Apply Discount 5% off → Entire Cart</p>
+      <div class="scenario-result">✅ PASSES — Payment Amount condition is available in Advanced Rules. Not the same as a Payment Method Discount — does not conflict with Installment Payments.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S44</span><h3>Fixed Price Override via Advanced Rules</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Gold level companies pay a fixed $750 for Booth 100, regardless of its standard list price.</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Level is Gold → THEN Set Fixed Price $750 → Individual Product: Booth 100</p>
+      <div class="scenario-result">✅ PASSES — Set Fixed Price overrides the product's standard price entirely. Use with caution — conflicts with level-based discount rules targeting the same product and level.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S45</span><h3>Restrict Purchase — Floor Plan Bidirectional Sync</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Booth 42 is Gold-only with Amazon override. Rule created on the floor plan appears in Pricing Rules as a read-only Floor Plan Rule. Rule created in Pricing Rules syncs back to the floor plan's Level Purchasability field.</p>
+      <p><strong>Config:</strong> Advanced Rules → IF Level is Gold OR Company is Amazon → THEN Restrict Purchase → Levels: Gold → Company Overrides: Amazon → Floor Plan: Booth 42</p>
+      <div class="scenario-result partial">⚠️ PARTIAL — UI is complete. Backend bidirectional sync (Task T25–T26) required before this ships. Floor plan → Pricing Rules direction already works as read-only display.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S46</span><h3>Multi-Condition Advanced Rule — Company + Level + Product</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Amazon (specifically) at Gold level purchasing Booths gets an additional 5% off. All three conditions must be true simultaneously.</p>
+      <p><strong>Config:</strong> Advanced Rules → Match: ALL → IF Company is Amazon AND Level is Gold AND Product Category includes Booths → THEN Apply Discount 5% off → Product Category: Booths</p>
+      <div class="scenario-result">✅ PASSES — Three-condition AND rule. Only Amazon + Gold + Booths simultaneously triggers this discount.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S47</span><h3>ANY Match — Multi-Condition Discount</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Users get 10% off if they are either Gold level OR their cart total exceeds $2,000 (whichever condition is first met).</p>
+      <p><strong>Config:</strong> Advanced Rules → Match: ANY → IF Level is Gold OR Spend Amount greater than $2,000 → THEN Apply Discount 10% off → Entire Cart</p>
+      <div class="scenario-result">✅ PASSES — ANY mode triggers the rule when at least one condition is true.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S48</span><h3>Installments — CC-Only Restriction</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Installment payments are only available to users paying by credit card — not available for Invoice/Pay Later orders.</p>
+      <p><strong>Config:</strong> Installment Payments → Enabled → Payment Methods: Credit Card only</p>
+      <div class="scenario-result">✅ PASSES — Payment method restriction on installments is a supported configuration field.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S49</span><h3>Installments — Min/Max Per Payment Enforcement</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Installments configured with min $200 and max $1,000 per payment. Order total $600 in 2 installments = $300 each — within bounds. Order total $100 in 2 installments = $50 each — below minimum.</p>
+      <p><strong>Calc (valid):</strong> $600 ÷ 2 = $300 each ✅. (invalid): $100 ÷ 2 = $50 each — below $200 minimum ❌</p>
+      <div class="scenario-result">✅ PASSES (valid case) / See Edge Case E7 for below-minimum handling — requires OD-08 resolution.</div>
+    </div>
+  </div>
+
+  <div class="sub"><h3>Group D — Validation &amp; Conflict Scenarios</h3></div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S50</span><h3>Payment Method Discount Blocked by Active Installments</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Installment Payments is enabled. Admin attempts to save a "Pay Now = 5% discount" Payment Method Rule.</p>
+      <div class="scenario-result">✅ PASSES — Save is blocked. Message: "Installment Payments is currently enabled. Payment Method Discounts cannot be used at the same time."</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S51</span><h3>Installments Blocked by Existing Payment Method Discount</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> A "Pay Now = 5% discount" Payment Method Rule exists. Admin attempts to enable Installment Payments.</p>
+      <div class="scenario-result">✅ PASSES — Toggle is blocked. Message: "You have 1 active Payment Method Discount rule. Remove the discount rule first. Payment Method Fees are unaffected."</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S52</span><h3>Payment Method Fee NOT Blocked by Installments</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Installment Payments is enabled. Admin creates a CC processing fee (3%). This should be allowed.</p>
+      <div class="scenario-result">✅ PASSES — Payment Method Fees are explicitly exempt from the installment conflict check. Save succeeds normally.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S53</span><h3>Discount % Input Capped at 100</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin types "150" in a % off discount field in Level-Based Discounts or Advanced Rules.</p>
+      <div class="scenario-result">✅ PASSES — Value is automatically capped to 100 on input. Admin cannot save a discount greater than 100%.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S54</span><h3>Discount Code Exceeds Product Price — Blocked</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin creates a promo code for $300 off the Booth Staff Pass (list price $200). The discount exceeds the product price.</p>
+      <div class="scenario-result">✅ PASSES — Save is blocked at creation time. Message: "Discount amount ($300.00) cannot exceed the product list price ($200.00)."</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S55</span><h3>Cart-Level Discount Exceeds Cart Total — Capped</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Cart total $1,200. Cart-level promo code for $1,500 off is applied at checkout.</p>
+      <p><strong>Calc:</strong> Discount capped at $1,200. Total Due = $0.00. Message shown to exhibitor: "No payment required."</p>
+      <div class="scenario-result">✅ PASSES — QB still records full product prices with capped discount line. No payment collected.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S56</span><h3>Full Comp (100% Discount) — Fee Suppression</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> A 100% cart discount is applied. A CC processing fee (3%) would normally apply. Total Due = $0 before fee calculation.</p>
+      <p><strong>Calc:</strong> $1,200 − $1,200 = $0. Fee base = $0. Fee = 3% × $0 = $0. Total Due: $0.00</p>
+      <div class="scenario-result">✅ PASSES — Fee is suppressed when Total Due = $0.00. QB records all product lines, the full discount, and zero fee.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S57</span><h3>Stack All — No Cap Blocks Save</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin selects "Stack all applicable discounts" in Pricing Behavior and attempts to save without entering a Maximum Discount Cap.</p>
+      <div class="scenario-result">✅ PASSES — Save is blocked. Cap field highlights red. Message: "A discount cap is required when stacking is enabled."</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S58</span><h3>Advanced Rule — Duplicate Name Blocked</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin attempts to save an Advanced Rule with the same name as an existing Advanced Rule.</p>
+      <div class="scenario-result">✅ PASSES — Save is blocked. Conflict banner: "An advanced rule named [name] already exists. Please use a unique name."</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S59</span><h3>Advanced Rule — Level + Discount Overlap with Existing Rule</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> A Level-Based Discount rule exists: "Gold → 10% off → Booths." Admin attempts to create an Advanced Rule: IF Level is Gold → Apply Discount 5% off → Product Category: Booths.</p>
+      <div class="scenario-result">✅ PASSES — Conflict detected. Save blocked. Banner identifies the overlapping existing rule by name.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S60</span><h3>Rule Name Required — Blocks Save</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin fills out a complete Level-Based Discount form but leaves the Rule Name field blank and clicks Save Rule.</p>
+      <div class="scenario-result">✅ PASSES — Save is blocked. Rule Name field highlights red. Focus is returned to the name input.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S61</span><h3>Edit Existing Rule — Pre-Population</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin clicks Edit on a Level-Based Discount rule previously saved with: Gold, 10% off, Booths category, up to 2 items.</p>
+      <div class="scenario-result">✅ PASSES — Modal opens with all fields pre-populated from the stored config snapshot. Level multi-select shows Gold checked, discount shows 10%, type shows % off, scope shows Product Category with Booths selected, quantity cap shows 2.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S62</span><h3>Delete Rule — Inline Confirmation</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin clicks the delete icon on an active rule. The card turns red with "Delete this rule?" and Yes/Cancel buttons. Admin clicks Cancel — rule is restored unchanged.</p>
+      <div class="scenario-result">✅ PASSES — Two-step inline confirmation prevents accidental deletion. No browser dialog used.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S63</span><h3>Toggle Rule Off — Rule Remains in List</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin toggles a Level-Based Discount rule to inactive. Rule remains visible in the active rules list but is visually dimmed and marked as off. It is not applied at checkout until toggled back on.</p>
+      <div class="scenario-result">✅ PASSES — Toggle state is stored on the rule object. Inactive rules are excluded from checkout calculation.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S64</span><h3>Priority Order — Drag to Reorder</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Stacking mode: Use priority order. Admin has 3 discount rules. They drag Rule 3 to position 1. Priority numbers update: Rule 3 = Priority 1, Rule 1 = Priority 2, Rule 2 = Priority 3. Admin saves.</p>
+      <div class="scenario-result">✅ PASSES — Drag-to-reorder list correctly reorders and renumbers. Priority order is stored as an array of rule IDs. Rule 3 now wins when multiple discounts qualify.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S65</span><h3>Floor Plan Rule — Read-Only in Pricing Rules UI</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Event planner sets Booth 42 to Gold-only on the floor plan. The rule appears in the Pricing Rules Advanced Rules section tagged "Floor Plan Rule" in teal. Edit and delete buttons are absent — only the read-only indicator is shown.</p>
+      <div class="scenario-result">✅ PASSES — Floor plan rules appear in the Advanced Rules list as read-only entries. Admin is directed to edit from the floor plan.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S66</span><h3>Advanced Rules Card Count — Includes Floor Plan Rules</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> There are 1 Advanced Rule and 2 Floor Plan Rules. The Advanced Rules card should show "3 rules active."</p>
+      <div class="scenario-result">✅ PASSES — Card active count includes both advRules and floorPlanRules arrays.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S67</span><h3>Empty State — No Rules Created</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Event has no pricing rules configured. The "Your active rules" section should not be blank — it should show a friendly empty state.</p>
+      <div class="scenario-result">✅ PASSES — Empty state shows a 🎯 icon with "No rules yet — Click any card above to create your first pricing rule."</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-badge">S68</span><h3>Pricing Behavior At-a-Glance Reflects Saved Settings</h3></div>
+    <div class="scenario-body">
+      <p><strong>Scenario:</strong> Admin changes stacking mode to Stack All with a 25% cap and enables promo stacking. After clicking Save Settings, the three at-a-glance cells update to: "All discounts stack" / "25% off any order" / "Allowed."</p>
+      <div class="scenario-result">✅ PASSES — At-a-glance cells update dynamically on every Save Settings click.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION 13 -->
+<div class="section" id="s13">
+  <div class="section-num">Section 13</div>
+  <div class="section-head">
+    <h2>Backend Implementation Tasks</h2>
+    <p>All tasks below are required for the Pricing Rules UI to function end-to-end. Priority: P1 = blocking (must ship in v1), P2 = high priority (ship in v1 if possible), P3 = can defer to v1.1.</p>
+  </div>
+
+  <div class="task-group">
+    <h4>Rule Storage &amp; Retrieval</h4>
+    <div class="task-row"><span class="task-num">T1</span><div>Create pricing_rules database table. Schema: id, event_id, goal_type, name, config (JSON), is_active, created_at, updated_at.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T2</span><div>API: GET /events/:id/pricing-rules — returns all rules for an event including goal type, config, and active state.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T3</span><div>API: POST /events/:id/pricing-rules — creates a new rule. Validates config object against rule type schema before saving.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T4</span><div>API: PATCH /events/:id/pricing-rules/:rule_id — updates an existing rule (name, config, is_active).</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T5</span><div>API: DELETE /events/:id/pricing-rules/:rule_id — deletes a rule. Checks for floor plan dependency before deleting Restrict Purchase rules.</div><span class="task-priority p1">P1</span></div>
+  </div>
+
+  <div class="task-group">
+    <h4>Calculation Engine</h4>
+    <div class="task-row"><span class="task-num">T6</span><div>Implement fixed calculation order at checkout: (1) Sum products → (2) Apply discount → (3) Calculate fee on post-discount total → (4) Final total. This order is non-negotiable and must be enforced server-side.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T7</span><div>Implement "Best discount wins" stacking mode. At checkout, evaluate all active discount rules against the cart. Apply only the rule that produces the largest savings.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T8</span><div>Implement Maximum Discount Cap. After applying discount(s), if the total discount exceeds the cap percentage, cap it. Cap applies to the final combined discount, not per-rule.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T9</span><div>Implement "Stack all applicable discounts" mode. Combine all eligible discounts then apply cap. Requires Max Cap to be set — reject at checkout if mode is stack and no cap is configured.</div><span class="task-priority p2">P2</span></div>
+    <div class="task-row"><span class="task-num">T10</span><div>Implement "Use priority order" stacking mode. Apply only the rule with the lowest priority index from the stored priorityOrder array. Ignore all other qualifying rules.</div><span class="task-priority p2">P2</span></div>
+    <div class="task-row"><span class="task-num">T11</span><div>Implement promo code stacking flag. When enabled, apply promo code discount on top of the result of the active stacking mode.</div><span class="task-priority p2">P2</span></div>
+    <div class="task-row"><span class="task-num">T12</span><div>Implement percentage rounding: all percentage-based amounts rounded to 2 decimal places using half-up rounding before display and before QuickBooks push.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T13</span><div>Implement discount cap at product level: a fixed dollar discount on a product cannot reduce that product's line item below $0. Validate at code creation time and at checkout.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T14</span><div>Implement discount cap at cart level: a fixed dollar discount on the cart cannot exceed the cart subtotal. Cap at subtotal, resulting in $0 total due. Suppress any fees when Total Due = $0.</div><span class="task-priority p1">P1</span></div>
+  </div>
+
+  <div class="task-group">
+    <h4>Discount Code Engine</h4>
+    <div class="task-row"><span class="task-num">T15</span><div>Implement code validation at creation time: check discount amount does not exceed product price (for product-scoped codes) and code is not a duplicate within the event.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T16</span><div>Implement code validation at checkout: re-validate that code is not expired, total uses not exceeded, per-user limit not exceeded, and discount amount still valid against current product price.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T17</span><div>Enforce one promo code per order maximum in v1. Reject additional codes at checkout with message: "Only one discount code can be applied per order."</div><span class="task-priority p1">P1</span></div>
+  </div>
+
+  <div class="task-group">
+    <h4>Include Free Item — Checkout UI</h4>
+    <div class="task-row"><span class="task-num">T18</span><div>When an Include Free Item rule is triggered with "User selects at checkout" as the product, the checkout flow must present a product picker to the exhibitor showing eligible products. The exhibitor must select their free item(s) before completing checkout.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T19</span><div>Implement 1:1 ratio quantity logic: the number of free items offered equals the quantity of the triggering product purchased. If the user purchases 3 Gold Sponsorships, 3 free booths are offered for selection.</div><span class="task-priority p1">P1</span></div>
+  </div>
+
+  <div class="task-group">
+    <h4>Installment Payments</h4>
+    <div class="task-row"><span class="task-num">T20</span><div>Create installment_plans table. Schema: id, event_id, is_mandatory, num_installments, min_per_installment, max_per_installment, applies_to (JSON), payment_methods (JSON), is_active.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T21</span><div>Implement installment split calculation. After final total is determined, divide by N installments using round-down-remainder-to-last logic. Store individual installment amounts on the order record.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T22</span><div>Enforce mutually exclusive constraint: if Payment Method Discount rules exist and admin attempts to enable installments via API, return 409 Conflict with descriptive error. Same in reverse.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T23</span><div>Generate Payment Schedule table on invoice. Shows each installment (Payment N of N), amount, and status (Due Now / Pending). First installment due at checkout.</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T24</span><div>Record installment receipts against the QuickBooks invoice as payments received. No new QB line items for installments — existing product/discount/fee line items remain unchanged.</div><span class="task-priority p1">P1</span></div>
+  </div>
+
+  <div class="task-group">
+    <h4>Floor Plan Sync (Restrict Purchase)</h4>
+    <div class="task-row"><span class="task-num">T25</span><div>Bidirectional sync: when a Restrict Purchase rule is saved from the Pricing Rules UI, write Level Purchasability and User Purchasability values back to the corresponding booth(s) on the floor plan.</div><span class="task-priority p2">P2</span></div>
+    <div class="task-row"><span class="task-num">T26</span><div>Bidirectional sync: when Level Purchasability or User Purchasability is set on the floor plan, create or update the corresponding Restrict Purchase rule in the pricing_rules table. Display these rules as read-only "Floor Plan Rules" in the Pricing Rules UI.</div><span class="task-priority p2">P2</span></div>
+  </div>
+
+  <div class="task-group">
+    <h4>Pricing Behavior Storage</h4>
+    <div class="task-row"><span class="task-num">T27</span><div>Create pricing_behavior table (or add columns to event settings). Schema: event_id, stack_mode (best/all/priority), discount_cap (nullable integer), promo_stacks (boolean), priority_order (JSON array of rule IDs).</div><span class="task-priority p1">P1</span></div>
+    <div class="task-row"><span class="task-num">T28</span><div>API: GET/PATCH /events/:id/pricing-behavior — read and write stacking policy settings.</div><span class="task-priority p1">P1</span></div>
+  </div>
+</div>
+
+<!-- SECTION 14 -->
+<div class="section" id="s14">
+  <div class="section-num">Section 14</div>
+  <div class="section-head">
+    <h2>QuickBooks Mapping</h2>
+    <p>Extends the QB Mapping Summary from EG-FR-2026-001. All new line item types introduced by the Pricing Rules UI that require QuickBooks Product/Service records.</p>
+  </div>
+  <table class="qb-table">
+    <thead><tr><th>Line Item Type</th><th>ExpoGenie Invoice Label</th><th>QB Product / Service</th><th>Sign</th><th>Who Configures</th></tr></thead>
+    <tbody>
+      <tr><td>Level-Based Discount (product)</td><td>↳ Level Discount — [Level]</td><td>[Product Name] — Discount</td><td>−</td><td>E2E creates one per discountable product type</td></tr>
+      <tr><td>Level-Based Discount (cart)</td><td>Level Discount — [Level]</td><td>Level Discount — [Level Name]</td><td>−</td><td>E2E creates one per level that has a discount</td></tr>
+      <tr><td>Multi-Booth Price Break</td><td>↳ Multi-Booth Discount</td><td>Multi-Booth Discount</td><td>−</td><td>E2E creates once globally</td></tr>
+      <tr><td>Payment Method Fee</td><td>[Fee Name] (e.g. CC Processing Fee)</td><td>[Fee Name]</td><td>+</td><td>Client names fee; E2E maps to matching QB product</td></tr>
+      <tr><td>Payment Method Discount</td><td>Payment Discount — [Method]</td><td>Payment Method Discount</td><td>−</td><td>E2E creates once globally</td></tr>
+      <tr><td>Complimentary Item (Include Free)</td><td>↳ Complimentary [Product Name]</td><td>[Product Name] — Complimentary</td><td>−</td><td>E2E creates one per product type that can be comped</td></tr>
+      <tr><td>Installment receipt</td><td>Payment N of N received</td><td>No new QB product — recorded as payment receipt against invoice</td><td>N/A</td><td>Automatic</td></tr>
+    </tbody>
+  </table>
+  <div class="notice"><strong>QB Setup Dependency:</strong> If a discount or fee line item is pushed to QuickBooks before its corresponding QB Product/Service exists, the sync will fail. ExpoGenie must surface a configuration warning during event setup if any required QB mapping is missing — before the event goes live.</div>
+</div>
+
+<!-- SECTION 15 -->
+<div class="section" id="s15">
+  <div class="section-num">Section 15</div>
+  <div class="section-head">
+    <h2>Edge Cases &amp; Business Rules</h2>
+  </div>
+
+  <div class="sub">
+    <h4>E1 — Discount Amount Exceeds Product Price (Product-Level)</h4>
+    <p>A fixed dollar discount scoped to a specific product cannot exceed that product's list price. Validate at code/rule creation time. Error: "Discount amount ($X) cannot exceed the product list price ($Y)." Re-validate at checkout in case the product price has since changed. If invalid at checkout, the code is rejected and the user is prompted to contact the organizer.</p>
+  </div>
+  <div class="sub">
+    <h4>E2 — Discount Amount Exceeds Cart Total (Cart-Level)</h4>
+    <p>Cap the discount at the cart subtotal. Invoice shows discount equal to subtotal, Total Due = $0.00. User sees: "Your discount has been applied. No payment is required for this order." All QB product lines remain at full list price with the capped discount line preserving accounting accuracy.</p>
+  </div>
+  <div class="sub">
+    <h4>E3 — Full Comp (100% Discount)</h4>
+    <p>Invoice shows all products at full list price with offsetting discount. Total Due = $0.00. Any percentage-based fee that would normally apply is suppressed when Total Due = $0.00 (the fee base is zero). QB record preserves full product revenue and discount line for accounting.</p>
+  </div>
+  <div class="sub">
+    <h4>E4 — Dynamic Recalculation When Promo Code Applied After Fee Displayed</h4>
+    <p>Any time the cart changes (product added/removed, code applied/removed, payment method changed), recalculate the full sequence: sum → discount → fee on post-discount → total. Fee amounts update dynamically. The user always sees the correct final total before confirming payment.</p>
+  </div>
+  <div class="sub">
+    <h4>E5 — Percentage Rounding</h4>
+    <p>All percentage-based discount and fee amounts are rounded to 2 decimal places using half-up rounding. The rounded dollar amount is the value of record. QuickBooks receives only clean 2-decimal values.</p>
+  </div>
+  <div class="sub">
+    <h4>E6 — Installment Rounding on Uneven Splits</h4>
+    <p>When the total does not divide evenly: round each installment down, add the remainder to the final payment. Example: $1,100 ÷ 3 = $366.66 per payment + $0.02 added to last = $366.68 final payment. See OD-05 for Dominica's QB treatment confirmation.</p>
+  </div>
+  <div class="sub">
+    <h4>E7 — Mandatory Installments + Order Below Minimum</h4>
+    <p>If installments are mandatory and an order's total falls below the minimum per-installment amount × N, the minimum configuration makes installments mathematically impossible. The system should either exempt small orders from mandatory installments or surface a configuration error to the admin. See OD-08.</p>
+  </div>
+  <div class="sub">
+    <h4>E8 — Priority Order List Out of Date</h4>
+    <p>If a rule in the priority order list is deleted, the priorityOrder array should be updated to remove that rule's ID. The remaining rules retain their relative order. The priority numbers renumber automatically.</p>
+  </div>
+  <div class="sub">
+    <h4>E9 — Product Price Changes After Rule Creation</h4>
+    <p>Rules reference product categories and product IDs, not prices. If a product's price changes after a rule is created, the rule continues to apply correctly (it discounts from the new price). Fixed dollar discount validation should re-run at checkout to ensure the discount amount still does not exceed the product's current list price.</p>
+  </div>
+</div>
+
+<!-- SECTION 16 -->
+<div class="section" id="s16">
+  <div class="section-num">Section 16</div>
+  <div class="section-head">
+    <h2>Open Decisions</h2>
+    <p>The following items require explicit confirmation before e2e begins development on the affected features. No development should proceed on the affected scenarios until these are resolved.</p>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-01</span><span class="od-owner">Dominica to Confirm</span></div>
+    <div class="od-body">
+      <h4>Level-Based Discount QB Mapping: Sub-Product vs. Shared Product</h4>
+      <p>Product-level level discounts could map to a unique QB product per product type (e.g., "Booth 100 — Gold Discount") or to a single shared "Level Discount" product. The former gives granular per-product reporting; the latter is simpler to set up. Dominica to confirm which matches her QB reporting workflow.</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-02</span><span class="od-owner">E2E + Derek to Confirm</span></div>
+    <div class="od-body">
+      <h4>Product-Level % Fee Calculation When Product Discount Also Applies to Same Item</h4>
+      <p>If a Booth Staff Pass is $200 with a $100 discount applied, and a 10% handling fee is on the pass — is the fee 10% of $200 (full list price) or 10% of $100 (post-discount price)? Principle P4 was written for cart-level fees. This needs an explicit decision before development.</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-03</span><span class="od-owner">Derek to Confirm</span></div>
+    <div class="od-body">
+      <h4>Credit Card Fee Trigger: At Checkout or Post-Payment?</h4>
+      <p>Does the credit card processing fee appear on the invoice at checkout when the exhibitor selects "Pay by Credit Card" — before payment is confirmed? Or only after payment clears? Showing at checkout is better UX but requires the fee to be conditionally displayed based on payment method selection.</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-04</span><span class="od-owner">E2E to Confirm</span></div>
+    <div class="od-body">
+      <h4>Discount Validation: Creation Time vs. Checkout Time vs. Both</h4>
+      <p>Edge Case E1 proposes validating product-level discount amounts against the product list price at code creation time. However, list prices can change after a code is created. Should validation also run at checkout? If yes, what does the exhibitor see when a previously valid code is now invalid? E2E to confirm feasibility.</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-05</span><span class="od-owner">Derek + Dominica to Confirm</span></div>
+    <div class="od-body">
+      <h4>Installment Rounding: QB Treatment of Final Payment Variance</h4>
+      <p>When installment amounts don't divide evenly, the final payment absorbs the remainder. Dominica to confirm how this minor variance should be recorded in QuickBooks — as part of the final payment amount, or as a separate reconciliation line.</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-06</span><span class="od-owner">Derek + E2E to Confirm</span></div>
+    <div class="od-body">
+      <h4>CC Fee on Installment Payments: Once at Checkout or Per Installment?</h4>
+      <p>If the exhibitor pays installments by credit card — does the CC processing fee apply once to the full order at checkout (recommended), or is it recalculated on each individual installment payment as it is charged? Recommend: once at checkout, included in the split. E2E to confirm feasibility with payment gateway.</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-07</span><span class="od-owner">E2E to Confirm</span></div>
+    <div class="od-body">
+      <h4>Restrict Purchase Bidirectional Sync — Implementation Approach</h4>
+      <p>Restrict Purchase rules must sync bidirectionally between Pricing Rules and the Floor Plan. E2E to confirm: (1) whether a shared database table or event-based sync is preferred, (2) what the conflict resolution strategy is if both are modified simultaneously, and (3) which surface is considered the authoritative source of truth.</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-08</span><span class="od-owner">Derek to Confirm</span></div>
+    <div class="od-body">
+      <h4>Mandatory Installments Below Minimum Amount</h4>
+      <p>If installments are mandatory and an order total falls below the configured minimum per-installment amount × number of installments, the installment plan cannot be applied mathematically. Should small orders be exempted from mandatory installments, or should the admin be warned at configuration time that their minimum settings may exclude small orders?</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-09</span><span class="od-owner">E2E to Confirm</span></div>
+    <div class="od-body">
+      <h4>Stack All / Priority Order: Ship Gating</h4>
+      <p>"Stack all applicable discounts" and "Use priority order" stacking modes are UI-complete but require backend rule engine implementation. Confirm whether these modes should be visually disabled in the UI until the backend is ready, or left selectable with a visible "coming soon" indicator to avoid admin confusion.</p>
+    </div>
+  </div>
+
+  <div class="od-card">
+    <div class="od-head"><span class="od-id">OD-10</span><span class="od-owner">Derek + E2E to Confirm</span></div>
+    <div class="od-body">
+      <h4>Include Free Item — User-Selects-at-Checkout Flow</h4>
+      <p>When an Include Free Item rule triggers with "User selects at checkout," the exhibitor must choose their free product during checkout. Confirm: (1) how eligible products are presented (modal, inline picker, or separate step), (2) whether the exhibitor can decline the free item, and (3) how the selection is recorded and displayed on the invoice.</p>
+    </div>
+  </div>
+
+</div>
+</div><!-- /body -->
+
+<div class="doc-footer">
+  <span>EG-FR-2026-002 — Pricing Rules UI — v1.0 — April 25, 2026</span>
+  <span>ExpoGenie © 2026 — Confidential — For E2E Dev &amp; QA Use Only</span>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
